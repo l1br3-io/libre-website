@@ -49,7 +49,7 @@ This project uses the [addyosmani/agent-skills](https://github.com/addyosmani/ag
 
 ## Web project notes
 
-- This is a React 18 + TypeScript site built with Vite, styled with Tailwind CSS and Emotion, icons via lucide-react. Source lives in `src/`; `index.html` is the Vite entry.
+- This is a React 18 + TypeScript site built with Vite, styled with Tailwind CSS, icons via lucide-react. Source lives in `src/`; `index.html` is the Vite entry.
 - `just check` (lint + production build) is the verification gate — run it before a change counts as done. `just dev` serves the site for browser verification; load `browser-testing-with-devtools` when checking behavior in the browser.
 - No test runner is configured yet. When one is added (vitest is the natural fit), a `just test` recipe joins `just check` and the TDD steps in `/build` become fully enforceable; until then, verify behavior in the browser and keep changes small.
 - Dependency additions are deliberate: new `package.json` dependencies get a `security-and-hardening` pass (supply-chain risk) before landing.

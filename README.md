@@ -11,6 +11,13 @@ landing page.
 - React 18 + TypeScript, built with Vite
 - Tailwind CSS for styling, lucide-react for icons
 
+## Social preview assets
+
+Both files in `public/` are live — don't delete either. `og-image.png`
+(1200×675, under 1 MB) backs the page's Open Graph/Twitter meta and doubles
+as the GitHub org social-preview upload; `social-preview.png` is the
+1280×640 variant kept for manual per-repo social-preview uploads on GitHub.
+
 ## Getting started
 
 ```bash

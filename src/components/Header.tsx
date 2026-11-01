@@ -23,7 +23,7 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-charcoal-lighter bg-charcoal/80 backdrop-blur">
       <div className="flex h-14 items-center justify-between px-6 md:px-12 lg:px-24 max-w-7xl mx-auto w-full">
         <a
-          href="#"
+          href="/"
           className="font-mono font-bold text-lg tracking-tight hover:text-accent transition-colors">
           L1br3
         </a>
