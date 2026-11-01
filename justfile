@@ -91,10 +91,18 @@ deploy-preview: check
     # project-link prompts when asked. The first --yes below is npx's
     # (fetch the Vercel CLI); the second is vercel's (accept its
     # default answers to the setup prompts).
+    # check-live is deliberately not wired here: the ephemeral URL
+    # would have to be scraped from the vercel CLI's stdout, which is
+    # fragile across CLI versions. Pipe the printed URL through
+    # `just check-live <url>` by hand instead.
     npx --yes vercel deploy dist --yes
 
 # Production deploy to Vercel (l1br3.com)
 deploy: check
     # Runs check first and uploads the pre-built dist/, so what was
-    # verified is what ships. Roll back with `npx vercel rollback`.
+    # verified is what ships. The trailing check-live fails the recipe
+    # when prod is left dead — a deploy that ships rot is a failure,
+    # not a success. Content rollbacks: `npx vercel rollback`; DNS
+    # itself has no rollback (see docs/dns-runbook.md).
     npx --yes vercel deploy dist --prod --yes
+    just check-live https://l1br3.com
