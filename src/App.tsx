@@ -7,7 +7,9 @@ import { Callout } from './components/Callout';
 import { Engineering } from './components/Engineering';
 import { Mission } from './components/Mission';
 import { Footer } from './components/Footer';
+import { NotFound } from './components/NotFound';
 export function App() {
+  const isRoot = window.location.pathname === '/';
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-charcoal text-cream selection:bg-accent selection:text-charcoal overflow-x-hidden">
@@ -20,11 +22,17 @@ export function App() {
 
         {/* Main Content */}
         <main className="relative z-10 flex flex-col w-full">
-          <Hero />
-          <ProjectsGrid />
-          <Callout />
-          <Engineering />
-          <Mission />
+          {isRoot ? (
+            <>
+              <Hero />
+              <ProjectsGrid />
+              <Callout />
+              <Engineering />
+              <Mission />
+            </>
+          ) : (
+            <NotFound />
+          )}
         </main>
 
         <div className="relative z-10">
