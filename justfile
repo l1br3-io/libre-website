@@ -64,6 +64,24 @@ lint:
 preview:
     npm run preview
 
+# Liveness gate: the deployed site must actually serve real content.
+# NOT part of `check` — it needs the network. Before DNS is restored,
+# point it at a preview server: `just check-live http://localhost:4173`.
+# The www probe runs only for the production default, where www must
+# serve or redirect to the apex; overrides (local/staging) skip it.
+check-live base="https://l1br3.com":
+    #!/usr/bin/env sh
+    set -eu
+    # just does not export recipe parameters into shebang scripts; bake
+    # the value in at parse time with brace interpolation instead.
+    base_url='{{base}}'
+    body="$(curl -fsS "$base_url")" || { echo "check-live: $base_url unreachable" >&2; exit 1; }
+    echo "$body" | grep -q 'L1br3' || { echo "check-live: expected L1br3 content at $base_url" >&2; exit 1; }
+    curl -fsS "$base_url/sitemap.xml" >/dev/null || { echo "check-live: sitemap.xml not serving at $base_url" >&2; exit 1; }
+    if [ "$base_url" = "https://l1br3.com" ]; then
+        curl -fsS -o /dev/null https://www.l1br3.com || { echo "check-live: www.l1br3.com does not serve or redirect to the apex" >&2; exit 1; }
+    fi
+
 # Verification gate: lint + production build
 check: lint build
 
