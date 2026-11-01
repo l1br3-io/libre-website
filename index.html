@@ -9,6 +9,8 @@
       name="description"
       content="L1br3 builds open-source tools that empower users, respect privacy, and remain accessible to all. No paywalls, no tracking, just useful code."
     />
+    <link rel="canonical" href="https://l1br3.com/" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="L1br3" />
     <meta property="og:title" content="L1br3 — Free software for everyone" />
@@ -16,12 +18,170 @@
       property="og:description"
       content="Open-source tools that empower users, respect privacy, and remain accessible to all. No paywalls, no tracking, just useful code."
     />
-    <meta property="og:url" content="https://l1br3.com" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://l1br3.com/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://l1br3.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:url" content="https://l1br3.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://l1br3.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="L1br3 wordmark over a dark background with the tagline 'Free software for everyone.' and the project names Flintshot, DropTerm, TaleTrek, Castify, and Airlock."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="L1br3 — Free software for everyone" />
+    <meta
+      name="twitter:description"
+      content="Open-source tools that empower users, respect privacy, and remain accessible to all. No paywalls, no tracking, just useful code."
+    />
+    <meta name="twitter:image" content="https://l1br3.com/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="L1br3 wordmark over a dark background with the tagline 'Free software for everyone.' and the project names Flintshot, DropTerm, TaleTrek, Castify, and Airlock."
+    />
+
     <title>L1br3 — Free software for everyone</title>
+
+    <!--
+      Machine-readable identity for crawlers (static, never JS-injected).
+      ProfilePage -> Organization with sameAs -> GitHub org; ItemList of the
+      public projects mirroring ProjectsGrid. Keep in sync with
+      src/components/ProjectsGrid.tsx.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://l1br3.com/#profilepage",
+            "url": "https://l1br3.com/",
+            "name": "L1br3 — Free software for everyone",
+            "mainEntity": { "@id": "https://l1br3.com/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://l1br3.com/#organization",
+            "name": "L1br3",
+            "url": "https://l1br3.com/",
+            "logo": "https://l1br3.com/favicon.svg",
+            "description": "Open-source tools that empower users, respect privacy, and remain accessible to all. No paywalls, no tracking, just useful code.",
+            "sameAs": ["https://github.com/l1br3-io"]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://l1br3.com/#projects",
+            "name": "Open source projects",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Flintshot",
+                  "description": "Cross-platform screenshot capture and annotation, in pure Rust.",
+                  "url": "https://github.com/l1br3-io/flintshot",
+                  "applicationCategory": "MultimediaApplication",
+                  "operatingSystem": "Linux, macOS, Windows",
+                  "softwareVersion": "0.1.1",
+                  "author": { "@id": "https://l1br3.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "DropTerm",
+                  "description": "Quake-style drop-down terminal for the COSMIC desktop.",
+                  "url": "https://github.com/l1br3-io/cosmic-ext-dropterm",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "Linux (Wayland)",
+                  "softwareVersion": "0.3.0",
+                  "author": { "@id": "https://l1br3.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "TaleTrek",
+                  "description": "Turn any ebook into an audiobook — entirely on your device.",
+                  "url": "https://github.com/l1br3-io/taletrek",
+                  "applicationCategory": "MultimediaApplication",
+                  "operatingSystem": "Web, iOS, Android",
+                  "author": { "@id": "https://l1br3.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Castify",
+                  "description": "Your scattered cloud videos, one self-hosted library.",
+                  "url": "https://github.com/l1br3-io/castify",
+                  "applicationCategory": "MultimediaApplication",
+                  "operatingSystem": "Linux, macOS, Windows",
+                  "author": { "@id": "https://l1br3.com/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Airlock",
+                  "description": "Workspace-isolated Alt+Tab for the COSMIC desktop.",
+                  "url": "https://github.com/l1br3-io/cosmic-ext-airlock",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Linux (Wayland)",
+                  "author": { "@id": "https://l1br3.com/#organization" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Plain-HTML fallback: the project list without JavaScript, for
+         crawlers and users that never run the bundle. -->
+    <noscript>
+      <h1>L1br3 — Free software for everyone</h1>
+      <p>
+        Open-source tools that empower users, respect privacy, and remain
+        accessible to all. No paywalls, no tracking, just useful code.
+      </p>
+      <ul>
+        <li>
+          <a href="https://github.com/l1br3-io/flintshot">Flintshot</a> —
+          cross-platform screenshot capture and annotation, in pure Rust
+        </li>
+        <li>
+          <a href="https://github.com/l1br3-io/cosmic-ext-dropterm">DropTerm</a>
+          — Quake-style drop-down terminal for the COSMIC desktop
+        </li>
+        <li>
+          <a href="https://github.com/l1br3-io/taletrek">TaleTrek</a> — turn any
+          ebook into an audiobook, entirely on your device
+        </li>
+        <li>
+          <a href="https://github.com/l1br3-io/castify">Castify</a> — your
+          scattered cloud videos, one self-hosted library
+        </li>
+        <li>
+          <a href="https://github.com/l1br3-io/cosmic-ext-airlock">Airlock</a> —
+          workspace-isolated Alt+Tab for the COSMIC desktop
+        </li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

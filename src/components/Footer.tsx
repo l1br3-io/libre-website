@@ -14,13 +14,13 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-sm">
           <a
-            href="https://github.com/l1br3"
+            href="https://github.com/l1br3-io"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-muted hover:text-accent transition-colors flex items-center">
 
             <Github className="w-4 h-4 mr-2" />
-            github.com/l1br3
+            github.com/l1br3-io
           </a>
           <span className="font-mono text-muted">l1br3.com</span>
         </div>

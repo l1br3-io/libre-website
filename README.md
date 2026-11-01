@@ -22,5 +22,21 @@ just check    # verification gate: lint + production build
 
 ## Deployment
 
-`just build` produces a static bundle in `dist/` — host it on any static file
-server or CDN.
+The site deploys to Vercel from the pre-built `dist/` bundle, so what `just
+check` verified is what ships:
+
+```bash
+just deploy           # check, then production deploy to l1br3.com
+just deploy-preview   # check, then a temporary preview URL (not production)
+npx vercel rollback   # roll production back to the previous deployment
+```
+
+One-time setup: run `npx vercel login`, answer the project-link prompts on
+the first deploy, then attach the `l1br3.com` custom domain in the Vercel
+dashboard (keep Vite's `base` at `/`). The SPA fallback — non-asset requests
+served `/index.html` — comes from the rewrite in `vercel.json`. Hosting
+anywhere else works too: `just build` output is a plain static bundle; the
+host just needs the same SPA fallback. After the first production deploy,
+submit `https://l1br3.com/sitemap.xml` in Google Search Console to start
+crawl monitoring.
+

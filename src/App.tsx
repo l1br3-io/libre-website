@@ -4,7 +4,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsGrid } from './components/ProjectsGrid';
 import { Callout } from './components/Callout';
-import { HowItWorks } from './components/HowItWorks';
+import { Engineering } from './components/Engineering';
 import { Mission } from './components/Mission';
 import { Footer } from './components/Footer';
 export function App() {
@@ -23,7 +23,7 @@ export function App() {
           <Hero />
           <ProjectsGrid />
           <Callout />
-          <HowItWorks />
+          <Engineering />
           <Mission />
         </main>
 

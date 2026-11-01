@@ -37,7 +37,7 @@ export function Hero() {
 
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="https://github.com/l1br3"
+            href="https://github.com/l1br3-io"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center space-x-2 bg-cream text-charcoal px-6 py-3 rounded-md font-sans font-medium hover:bg-accent transition-colors duration-200">

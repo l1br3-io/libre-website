@@ -3,7 +3,7 @@ import { Github } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Projects', href: '#projects' },
-  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Engineering', href: '#engineering' },
   { label: 'Mission', href: '#mission' },
 ];
 
@@ -29,12 +29,12 @@ export function Header() {
         </nav>
 
         <a
-          href="https://github.com/l1br3"
+          href="https://github.com/l1br3-io"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-sm text-muted hover:text-cream transition-colors">
           <Github className="w-4 h-4" />
-          <span className="hidden sm:inline font-mono">github.com/l1br3</span>
+          <span className="hidden sm:inline font-mono">github.com/l1br3-io</span>
         </a>
       </div>
     </header>);
