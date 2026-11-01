@@ -1,5 +1,4 @@
 import React from 'react';
-import { MotionConfig } from 'framer-motion';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsGrid } from './components/ProjectsGrid';
@@ -11,7 +10,7 @@ import { NotFound } from './components/NotFound';
 export function App() {
   const isRoot = window.location.pathname === '/';
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <div className="min-h-screen bg-charcoal text-cream selection:bg-accent selection:text-charcoal overflow-x-hidden">
         <Header />
         {/* Subtle background gradient noise/glow effect */}
@@ -39,7 +38,7 @@ export function App() {
           <Footer />
         </div>
       </div>
-    </MotionConfig>
+    </>
   );
 
 }

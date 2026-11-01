@@ -9,8 +9,7 @@ landing page.
 ## Stack
 
 - React 18 + TypeScript, built with Vite
-- Tailwind CSS for styling, framer-motion for animation, lucide-react for
-  icons
+- Tailwind CSS for styling, lucide-react for icons
 
 ## Getting started
 

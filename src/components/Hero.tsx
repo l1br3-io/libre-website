@@ -1,23 +1,9 @@
 import React from 'react';
 import { Github } from 'lucide-react';
-import { motion } from 'framer-motion';
 export function Hero() {
   return (
     <section className="relative flex min-h-[min(85vh,900px)] flex-col items-start justify-center px-6 py-20 md:px-12 lg:px-24 max-w-7xl mx-auto w-full">
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 20
-        }}
-        animate={{
-          opacity: 1,
-          y: 0
-        }}
-        transition={{
-          duration: 0.6,
-          ease: 'easeOut'
-        }}
-        className="max-w-4xl">
+      <div className="fade-in-up max-w-4xl">
 
         <h1 className="text-4xl md:text-7xl lg:text-8xl font-mono font-bold tracking-tight mb-6 leading-[1.1]">
           Building <br className="hidden md:block" />
@@ -52,7 +38,7 @@ export function Hero() {
             <span>Explore Projects</span>
           </a>
         </div>
-      </motion.div>
+      </div>
     </section>);
 
 }
