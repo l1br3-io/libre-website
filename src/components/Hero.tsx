@@ -15,7 +15,7 @@ export function Hero() {
           for Everyone.
         </h1>
 
-        <p className="text-lg md:text-xl text-cream-muted max-w-2xl mb-10 font-sans leading-relaxed">
+        <p className="text-pretty text-lg md:text-xl text-cream-muted max-w-2xl mb-10 font-sans leading-relaxed">
           L1br3 is dedicated to creating open-source tools that empower users,
           respect privacy, and remain accessible to all. No paywalls, no
           tracking, just useful code.

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsGrid } from './components/ProjectsGrid';
@@ -9,18 +9,36 @@ import { Footer } from './components/Footer';
 import { NotFound } from './components/NotFound';
 export function App() {
   const isRoot = window.location.pathname === '/';
+
+  // The browser skips fragment scrolling on SPA loads: #projects doesn't exist
+  // until React renders, so cross-path nav (e.g. 404 → /#projects) lands at
+  // the top. Re-run the scroll once the sections are mounted.
+  useEffect(() => {
+    if (!isRoot || !window.location.hash) return;
+    document
+      .getElementById(window.location.hash.slice(1))
+      ?.scrollIntoView();
+  }, [isRoot]);
+
   return (
     <>
-      <div className="min-h-screen bg-charcoal text-cream selection:bg-accent selection:text-charcoal overflow-x-hidden">
+      {/* overflow-x-clip (not hidden): hidden turns this wrapper into a scroll
+          container, which kills position:sticky for the header below. */}
+      <div className="min-h-screen bg-charcoal text-cream selection:bg-accent selection:text-charcoal overflow-x-clip">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30 bg-cream text-charcoal px-4 py-2 rounded-md font-sans text-sm font-medium">
+          Skip to content
+        </a>
         <Header />
         {/* Subtle background gradient noise/glow effect */}
-        <div className="fixed inset-0 z-0 pointer-events-none opacity-20">
+        <div className="fixed inset-0 z-0 pointer-events-none opacity-20 overflow-hidden">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-accent/20 blur-[120px]"></div>
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-accent/10 blur-[120px]"></div>
         </div>
 
         {/* Main Content */}
-        <main className="relative z-10 flex flex-col w-full">
+        <main id="main" tabIndex={-1} className="relative z-10 flex flex-col w-full">
           {isRoot ? (
             <>
               <Hero />

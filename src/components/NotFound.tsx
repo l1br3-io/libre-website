@@ -25,7 +25,7 @@ export function NotFound() {
       <h1 className="text-4xl md:text-6xl lg:text-7xl font-mono font-bold tracking-tight mb-6 leading-[1.1]">
         <span className="text-accent">404</span> — page not found.
       </h1>
-      <p className="text-lg md:text-xl text-cream-muted max-w-2xl mb-10 font-sans leading-relaxed">
+      <p className="text-pretty text-lg md:text-xl text-cream-muted max-w-2xl mb-10 font-sans leading-relaxed">
         There's nothing at this address. Everything we've shipped lives on the
         homepage and on GitHub.
       </p>

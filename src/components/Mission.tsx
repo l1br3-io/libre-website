@@ -13,7 +13,7 @@ export function Mission() {
           <div className="w-20 h-1 bg-accent/50 mb-8 rounded-full"></div>
         </div>
 
-        <div className="space-y-6 text-cream-muted font-sans text-lg leading-relaxed">
+        <div className="text-pretty space-y-6 text-cream-muted font-sans text-lg leading-relaxed">
           <p>
             The name{' '}
             <strong className="text-cream font-mono font-normal">L1br3</strong>{' '}

@@ -9,13 +9,17 @@ interface Project {
   url: string;
   tagline: string;
   description: string;
-  status: string;
+  // '<version> · <Mon YYYY>' for released projects, null renders the
+  // in-development badge.
+  released: string | null;
   license: string;
+  // One vocabulary: where the project runs.
   tags: string[];
 }
 
 // Facts sourced from each repo's README and the GitHub API (see
-// SPEC-real-content.md). Private repos are named in IN_THE_WORKS, never
+// SPEC-real-content.md); release versions and dates re-verified via
+// `gh api` on 2026-11-04. Private repos are named in IN_THE_WORKS, never
 // linked.
 const PROJECTS: Project[] = [
   {
@@ -24,10 +28,10 @@ const PROJECTS: Project[] = [
     url: `${ORG_URL}/flintshot`,
     tagline: 'Cross-platform screenshot capture and annotation, in pure Rust.',
     description:
-      "Capture through the OS's own selection UI — the XDG portal on Wayland, native grabs on X11, macOS, and Windows — then annotate in a real editor: crop, shapes, arrows, text, numbered steps, blur/redact, with full undo history. Tray daemon with global hotkeys.",
-    status: 'v0.1.1 released',
+      "Capture through the OS's own selection UI, then annotate in a real editor with full undo history. Tray daemon with global hotkeys.",
+    released: 'v0.1.1 · Oct 2026',
     license: 'Apache-2.0',
-    tags: ['Rust', 'Wayland', 'Cross-platform'],
+    tags: ['Wayland', 'X11', 'macOS', 'Windows'],
   },
   {
     id: 'cosmic-ext-dropterm',
@@ -35,21 +39,21 @@ const PROJECTS: Project[] = [
     url: `${ORG_URL}/cosmic-ext-dropterm`,
     tagline: 'Quake-style drop-down terminal for the COSMIC desktop.',
     description:
-      'A true Wayland layer-shell overlay — not a minimize/restore trick — toggled by a global shortcut, hidden from Alt-Tab and the dock, with a panel applet. Your shell session stays alive while hidden. Release tarballs for x86_64 and aarch64 with sha256 verification.',
-    status: 'v0.3.0 released',
+      'A true Wayland layer-shell overlay, toggled by a global shortcut and hidden from Alt-Tab and the dock. Your shell session stays alive while hidden. Tarballs for x86_64 and aarch64 with sha256 verification.',
+    released: 'v0.3.0 · Oct 2026',
     license: 'GPL-3.0',
-    tags: ['Rust', 'libcosmic', 'Wayland'],
+    tags: ['Linux', 'COSMIC'],
   },
   {
     id: 'taletrek',
     name: 'TaleTrek',
     url: `${ORG_URL}/taletrek`,
-    tagline: 'Turn any ebook into an audiobook — entirely on your device.',
+    tagline: 'Turn any ebook into an audiobook, entirely on your device.',
     description:
-      'Reads PDF, EPUB, MOBI, and TXT aloud with on-device TTS. No cloud, no API keys, no subscriptions. Installable PWA with locked-screen playback and pluggable playback engines; Rust core, web frontend, iOS/Android/desktop targets.',
-    status: 'in development',
+      'Reads PDF, EPUB, MOBI, and TXT aloud with on-device TTS. No cloud, no API keys, no subscriptions. Locked-screen playback, pluggable engines, installable as a PWA.',
+    released: null,
     license: 'MIT',
-    tags: ['Rust', 'PWA', 'On-device TTS'],
+    tags: ['Web', 'iOS', 'Android', 'Desktop'],
   },
   {
     id: 'castify',
@@ -57,10 +61,10 @@ const PROJECTS: Project[] = [
     url: `${ORG_URL}/castify`,
     tagline: 'Your scattered cloud videos, one self-hosted library.',
     description:
-      'Connects to the cloud storage you already pay for and unifies your videos into one organized, searchable library — the media never leaves your cloud. Rust workspace (api, core, storage, auth, catalog, cache, bench) behind a Vite/React SPA, shipped as multi-stage Docker to a distroless image.',
-    status: 'active development',
+      'Connects to the cloud storage you already pay for and unifies your videos into one searchable library. The media never leaves your cloud. Ships as multi-stage Docker to a distroless image.',
+    released: null,
     license: 'AGPL-3.0',
-    tags: ['Rust', 'React', 'Docker'],
+    tags: ['Docker', 'Web'],
   },
   {
     id: 'cosmic-ext-airlock',
@@ -68,10 +72,10 @@ const PROJECTS: Project[] = [
     url: `${ORG_URL}/cosmic-ext-airlock`,
     tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
     description:
-      'The window switcher lists and cycles only the windows on the current workspace, so nothing parked on another workspace leaks into your focus.',
-    status: 'early development',
+      'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
+    released: null,
     license: 'GPL-3.0',
-    tags: ['Rust', 'COSMIC', 'Wayland'],
+    tags: ['Linux', 'COSMIC'],
   },
 ];
 
@@ -80,7 +84,7 @@ const IN_THE_WORKS = [
   {
     name: 'bartlorant',
     blurb:
-      'Tactical FPS bots prototype — Bevy ECS, data-driven RON assets, headless simulation tests.',
+      'Tactical FPS bots prototype: Bevy ECS, data-driven RON assets, headless simulation tests.',
   },
   {
     name: 'Itala',
@@ -99,7 +103,7 @@ export function ProjectsGrid() {
         <h2 className="text-3xl md:text-4xl font-mono font-bold mb-4">
           Open Source Projects
         </h2>
-        <p className="text-cream-muted font-sans max-w-2xl">
+        <p className="text-pretty text-cream-muted font-sans max-w-2xl">
           What we've shipped and what's next. Everything lands in the open at{' '}
           <a
             href={ORG_URL}
@@ -107,14 +111,14 @@ export function ProjectsGrid() {
             rel="noopener noreferrer"
             className="font-mono text-cream hover:text-accent transition-colors">
             github.com/l1br3-io
-          </a>{' '}
-          — free to use, modify, and distribute.
+          </a>
+          , free to use, modify, and distribute.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {PROJECTS.map((project) => {
-          const isReleased = project.status.includes('released');
+          const isReleased = project.released !== null;
           return (
             <a
               key={project.id}
@@ -133,15 +137,15 @@ export function ProjectsGrid() {
                       ? 'text-accent border-accent/30 bg-accent/5'
                       : 'text-muted border-charcoal-lighter bg-charcoal'
                   }`}>
-                  {project.status}
+                  {project.released ?? 'in development'}
                 </span>
               </div>
 
-              <p className="text-sm font-sans text-cream font-medium leading-snug mb-3">
+              <p className="text-pretty text-sm font-sans text-cream font-medium leading-snug mb-3">
                 {project.tagline}
               </p>
 
-              <p className="text-cream-muted text-sm mb-6 flex-grow leading-relaxed font-sans">
+              <p className="text-pretty text-cream-muted text-sm mb-6 flex-grow leading-relaxed font-sans">
                 {project.description}
               </p>
 
@@ -177,7 +181,7 @@ export function ProjectsGrid() {
               <span className="font-mono font-bold text-cream text-sm">
                 {item.name}
               </span>
-              <p className="text-cream-muted text-sm font-sans mt-1 leading-relaxed">
+              <p className="text-pretty text-cream-muted text-sm font-sans mt-1 leading-relaxed">
                 {item.blurb}
               </p>
             </div>

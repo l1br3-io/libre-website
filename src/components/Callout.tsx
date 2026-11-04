@@ -9,10 +9,10 @@ export function Callout() {
           <br className="hidden md:block" />
           why should you pay for it?
         </p>
-        <p className="mt-6 text-cream-muted font-sans text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-pretty mt-6 text-cream-muted font-sans text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
           We don't believe useful tools should hide behind subscriptions, ads,
           or data harvesting. Great software can be built openly and given
-          freely — no strings attached.
+          freely. No strings attached.
         </p>
       </div>
     </section>);

@@ -8,14 +8,14 @@ const STRENGTHS = [
     icon: Cog,
     label: 'Systems Rust',
     description:
-      'Everything from the terminal emulator to the media server is written in Rust — libcosmic UI on the desktop, workspace crates with dedicated benchmark crates on the server. No Electron, no telemetry.',
+      'Everything from the terminal emulator to the media server is written in Rust: libcosmic UI on the desktop, workspace crates with dedicated benchmark crates on the server. No Electron, no telemetry.',
     example: 'Flintshot · DropTerm · Castify',
   },
   {
     icon: MonitorSmartphone,
     label: 'Wayland-native',
     description:
-      'Built against the modern Linux desktop: layer-shell overlays, XDG portals, workspace protocols — with first-class COSMIC (Pop!_OS) support alongside X11, macOS, and Windows.',
+      'Built against the modern Linux desktop: layer-shell overlays, XDG portals, workspace protocols. First-class COSMIC (Pop!_OS) support alongside X11, macOS, and Windows.',
     example: 'DropTerm · Airlock · Flintshot',
   },
   {
@@ -44,9 +44,9 @@ export function Engineering() {
         <h2 className="text-3xl md:text-4xl font-mono font-bold mb-4">
           Under the Hood
         </h2>
-        <p className="text-cream-muted font-sans text-lg leading-relaxed">
+        <p className="text-pretty text-cream-muted font-sans text-lg leading-relaxed">
           One discipline runs through every project: native performance, modern
-          platform integration, and releases you can install anywhere — all in
+          platform integration, and releases you can install anywhere. All in
           the open, all verifiable.
         </p>
       </div>
@@ -65,7 +65,7 @@ export function Engineering() {
               <h3 className="font-mono font-bold text-cream mb-1">
                 {item.label}
               </h3>
-              <p className="text-cream-muted text-sm leading-relaxed mb-2 font-sans">
+              <p className="text-pretty text-cream-muted text-sm leading-relaxed mb-2 font-sans">
                 {item.description}
               </p>
               <span className="font-mono text-xs text-muted">
