@@ -27,3 +27,6 @@ dist-ssr
 SPEC*.md
 /tasks
 .zcode/plans
+
+# Impeccable skill working state
+.impeccable/

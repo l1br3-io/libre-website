@@ -1,5 +1,24 @@
 set quiet
 
+# Run a command via the shell, printing its combined output only when it
+# fails. Agent-facing gates route through this so a green run costs zero
+# output tokens while a red one replays the full log with its exit code.
+[private]
+quietly command:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out="$(mktemp)"
+    set +e
+    bash -c '{{command}}' >"$out" 2>&1
+    status=$?
+    set -e
+    if [ "$status" -ne 0 ]; then
+        cat "$out"
+        rm -f "$out"
+        exit "$status"
+    fi
+    rm -f "$out"
+
 # Install prerequisites: Node.js (>= 18) + npm when missing, via
 # whatever package manager the platform provides, then the site's npm
 # dependencies. Idempotent — safe to re-run. Run this before `dev`,
@@ -46,7 +65,7 @@ install:
         echo "install: node is present but npm is not — install npm alongside Node.js and re-run" >&2
         exit 1
     }
-    npm install
+    {{just_executable()}} quietly 'npm install'
 
 # Start the Vite dev server
 dev:
@@ -54,11 +73,11 @@ dev:
 
 # Production build
 build:
-    npm run build
+    {{just_executable()}} quietly 'npm run build'
 
 # Lint
 lint:
-    npm run lint
+    {{just_executable()}} quietly 'npm run lint'
 
 # Preview the production build
 preview:
