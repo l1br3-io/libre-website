@@ -15,8 +15,10 @@ export function Header() {
 
   // Section anchors only resolve against the homepage; from any other path a
   // bare #href rewrites the URL and scrolls nowhere, so route them home.
-  const onRoot = window.location.pathname === '/';
-  const hrefFor = (href: string) => (onRoot ? href : `/${href}`);
+  // BASE_URL keeps root detection and link targets correct under GitHub
+  // Pages, where the site lives at /libre-website/ instead of /.
+  const onRoot = window.location.pathname === import.meta.env.BASE_URL;
+  const hrefFor = (href: string) => (onRoot ? href : `${import.meta.env.BASE_URL}${href}`);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +44,7 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-charcoal-lighter bg-charcoal/80 backdrop-blur">
       <div className="flex h-14 items-center justify-between px-6 md:px-12 lg:px-24 max-w-7xl mx-auto w-full">
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           className="font-mono font-bold text-lg tracking-tight hover:text-accent transition-colors">
           L1br3
         </a>

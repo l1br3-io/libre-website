@@ -31,7 +31,7 @@ export function NotFound() {
       </p>
       <div className="flex flex-wrap items-center gap-4">
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           className="inline-flex items-center justify-center space-x-2 bg-cream text-charcoal px-6 py-3 rounded-md font-sans font-medium hover:bg-accent transition-colors duration-200">
           <span>Back to the homepage</span>
         </a>

@@ -8,7 +8,9 @@ import { Mission } from './components/Mission';
 import { Footer } from './components/Footer';
 import { NotFound } from './components/NotFound';
 export function App() {
-  const isRoot = window.location.pathname === '/';
+  // BASE_URL matches the vite base so root detection holds under GitHub
+  // Pages, where the site lives at /libre-website/ instead of /.
+  const isRoot = window.location.pathname === import.meta.env.BASE_URL;
 
   // The browser skips fragment scrolling on SPA loads: #projects doesn't exist
   // until React renders, so cross-path nav (e.g. 404 → /#projects) lands at
