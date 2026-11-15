@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlaskConical, Github } from 'lucide-react';
+import { FlaskConical, Github, Globe } from 'lucide-react';
 
 const ORG_URL = 'https://github.com/l1br3-io';
 
@@ -7,6 +7,9 @@ interface Project {
   id: string;
   name: string;
   url: string;
+  // Project's own site, null when the GitHub homepage is just l1br3.com
+  // (self-referential from this page) or none is set.
+  website: string | null;
   tagline: string;
   description: string;
   // '<version> · <Mon YYYY>' for released projects, null renders the
@@ -19,24 +22,39 @@ interface Project {
 
 // Facts sourced from each repo's README and the GitHub API (see
 // SPEC-real-content.md); release versions and dates re-verified via
-// `gh api` on 2026-11-04. Private repos are named in IN_THE_WORKS, never
+// `gh api` on 2026-11-15. Private repos are named in IN_THE_WORKS, never
 // linked.
 const PROJECTS: Project[] = [
   {
-    id: 'flintshot',
-    name: 'Flintshot',
-    url: `${ORG_URL}/flintshot`,
-    tagline: 'Cross-platform screenshot capture and annotation, in pure Rust.',
+    id: 'pomotoro',
+    name: 'Pomotoro',
+    // Lives under the personal account, not the l1br3-io org.
+    url: 'https://github.com/kulapoo/pomotoro',
+    website: 'https://kulapoo.github.io/pomotoro/',
+    tagline: 'Pomodoro focus timer with task queues and screen-blocking breaks. Rust + Tauri.',
     description:
-      "Capture through the OS's own selection UI, then annotate in a real editor with full undo history. Tray daemon with global hotkeys.",
-    released: 'v0.1.1 · Oct 2026',
-    license: 'Apache-2.0',
-    tags: ['Wayland', 'X11', 'macOS', 'Windows'],
+      'Configurable work/break cycles, multi-session task queues, ambient focus audio, and a full-screen blocker that makes you actually take the break. Native speed with SQLite persistence; prebuilt installers for Windows, macOS, and Linux.',
+    released: 'v0.1.8 · Jul 2026',
+    license: 'MIT',
+    tags: ['Windows', 'macOS', 'Linux'],
+  },
+  {
+    id: 'cosmic-ext-airlock',
+    name: 'Airlock',
+    url: `${ORG_URL}/cosmic-ext-airlock`,
+    website: 'https://l1br3-io.github.io/cosmic-ext-airlock/',
+    tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
+    description:
+      'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
+    released: null,
+    license: 'GPL-3.0',
+    tags: ['Linux', 'COSMIC'],
   },
   {
     id: 'cosmic-ext-dropterm',
     name: 'DropTerm',
     url: `${ORG_URL}/cosmic-ext-dropterm`,
+    website: 'https://l1br3-io.github.io/cosmic-ext-dropterm/',
     tagline: 'Quake-style drop-down terminal for the COSMIC desktop.',
     description:
       'A true Wayland layer-shell overlay, toggled by a global shortcut and hidden from Alt-Tab and the dock. Your shell session stays alive while hidden. Tarballs for x86_64 and aarch64 with sha256 verification.',
@@ -45,9 +63,22 @@ const PROJECTS: Project[] = [
     tags: ['Linux', 'COSMIC'],
   },
   {
+    id: 'flintshot',
+    name: 'Flintshot',
+    url: `${ORG_URL}/flintshot`,
+    website: null,
+    tagline: 'Cross-platform screenshot capture and annotation, in pure Rust.',
+    description:
+      "Capture through the OS's own selection UI, then annotate in a real editor with full undo history. Tray daemon with global hotkeys.",
+    released: 'v0.1.1 · Oct 2026',
+    license: 'Apache-2.0',
+    tags: ['Wayland', 'X11', 'macOS', 'Windows'],
+  },
+  {
     id: 'taletrek',
     name: 'TaleTrek',
     url: `${ORG_URL}/taletrek`,
+    website: null,
     tagline: 'Turn any ebook into an audiobook, entirely on your device.',
     description:
       'Reads PDF, EPUB, MOBI, and TXT aloud with on-device TTS. No cloud, no API keys, no subscriptions. Locked-screen playback, pluggable engines, installable as a PWA.',
@@ -59,6 +90,7 @@ const PROJECTS: Project[] = [
     id: 'castify',
     name: 'Castify',
     url: `${ORG_URL}/castify`,
+    website: null,
     tagline: 'Your scattered cloud videos, one self-hosted library.',
     description:
       'Connects to the cloud storage you already pay for and unifies your videos into one searchable library. The media never leaves your cloud. Ships as multi-stage Docker to a distroless image.',
@@ -66,26 +98,10 @@ const PROJECTS: Project[] = [
     license: 'AGPL-3.0',
     tags: ['Docker', 'Web'],
   },
-  {
-    id: 'cosmic-ext-airlock',
-    name: 'Airlock',
-    url: `${ORG_URL}/cosmic-ext-airlock`,
-    tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
-    description:
-      'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
-    released: null,
-    license: 'GPL-3.0',
-    tags: ['Linux', 'COSMIC'],
-  },
 ];
 
 // Private repositories: named to show breadth, never linked.
 const IN_THE_WORKS = [
-  {
-    name: 'bartlorant',
-    blurb:
-      'Tactical FPS bots prototype: Bevy ECS, data-driven RON assets, headless simulation tests.',
-  },
   {
     name: 'Itala',
     blurb:
@@ -120,11 +136,8 @@ export function ProjectsGrid() {
         {PROJECTS.map((project) => {
           const isReleased = project.released !== null;
           return (
-            <a
+            <article
               key={project.id}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="group flex flex-col bg-charcoal-light border border-charcoal-lighter hover:border-cream/25 rounded-lg p-6 transition-colors duration-300 h-full">
 
               <div className="flex items-start justify-between gap-3 mb-3">
@@ -149,7 +162,7 @@ export function ProjectsGrid() {
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
                 {project.tags.map((tag) =>
                   <span
                     key={tag}
@@ -162,7 +175,32 @@ export function ProjectsGrid() {
                   {project.license}
                 </span>
               </div>
-            </a>
+
+              <div className="mt-auto flex items-center gap-5 pt-4 border-t border-charcoal-lighter">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.name} on GitHub`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-cream-muted hover:text-accent transition-colors">
+
+                  <Github className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+                {project.website &&
+                  <a
+                    href={project.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name} website`}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-cream-muted hover:text-accent transition-colors">
+
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Website</span>
+                  </a>
+                }
+              </div>
+            </article>
           );
         })}
       </div>
