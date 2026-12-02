@@ -51,10 +51,11 @@ const PROJECTS: Project[] = [
     tags: ['Linux', 'COSMIC'],
   },
   {
-    id: 'cosmic-ext-dropterm',
+    id: 'dropterm',
     name: 'DropTerm',
-    url: `${ORG_URL}/cosmic-ext-dropterm`,
-    website: 'https://l1br3-io.github.io/cosmic-ext-dropterm/',
+    // Renamed from cosmic-ext-dropterm (2026-11); keep the new name, not the redirect.
+    url: `${ORG_URL}/dropterm`,
+    website: 'https://l1br3-io.github.io/dropterm/',
     tagline: 'Quake-style drop-down terminal for the COSMIC desktop.',
     description:
       'A true Wayland layer-shell overlay, toggled by a global shortcut and hidden from Alt-Tab and the dock. Your shell session stays alive while hidden. Tarballs for x86_64 and aarch64 with sha256 verification.',
