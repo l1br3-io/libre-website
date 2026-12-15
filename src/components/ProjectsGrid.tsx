@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlaskConical, Github, Globe } from 'lucide-react';
+import { FlaskConical, Github, Globe, Sparkles } from 'lucide-react';
 
 const ORG_URL = 'https://github.com/l1br3-io';
 
@@ -18,12 +18,18 @@ interface Project {
   license: string;
   // One vocabulary: where the project runs.
   tags: string[];
+  // External showcase listing the project, rendered as a footer link.
+  featuredIn: { name: string; url: string } | null;
 }
 
 // Facts sourced from each repo's README and the GitHub API (see
 // SPEC-real-content.md); release versions and dates re-verified via
-// `gh api` on 2026-11-15. Private repos are named in IN_THE_WORKS, never
+// `gh api` on 2026-12-15. Private repos are named in IN_THE_WORKS, never
 // linked.
+//
+// Unreleased cards (released: null) render the "in development" badge.
+// l1br3-site-blocker's README is still the upstream chrome-extension-
+// boilerplate's, so its card describes only what the repo itself claims.
 const PROJECTS: Project[] = [
   {
     id: 'pomotoro',
@@ -39,6 +45,46 @@ const PROJECTS: Project[] = [
     tags: ['Windows', 'macOS', 'Linux'],
   },
   {
+    id: 'l1br3-site-blocker',
+    name: 'l1br3 Site Blocker',
+    // Personal account, like Pomotoro.
+    url: 'https://github.com/kulapoo/l1br3-site-blocker',
+    website: null,
+    tagline: 'Free and open-source site blocker for Chrome and Firefox.',
+    description:
+      'A browser extension that blocks distracting sites across Chrome and Firefox, built on the Vite React extension boilerplate. Early in development, no releases yet.',
+    released: null,
+    license: 'MIT',
+    tags: ['Chrome', 'Firefox'],
+  },
+  {
+    id: 'l1br3-prompt',
+    name: 'l1br3 Prompt',
+    url: 'https://github.com/kulapoo/l1br3-prompt',
+    website: null,
+    tagline:
+      'Save, enhance, and surface the perfect prompt from a browser sidebar. Local-first.',
+    description:
+      'A prompt library that stays on your machine: FastAPI + SQLite backend with a WXT sidebar extension for Chrome and Firefox. One-click copy, AI-powered rewriting via Ollama, template variables, and a Ctrl+Shift+Y hotkey.',
+    released: null,
+    license: 'MIT',
+    tags: ['Chrome', 'Firefox', 'Desktop'],
+  },
+  {
+    id: 'obsidian-template',
+    name: 'Zettelkasten Template',
+    url: 'https://github.com/kulapoo/obsidian-template',
+    website: null,
+    tagline:
+      'Yet another Zettelkasten template for Obsidian — flat, tag-driven note organization.',
+    description:
+      'A ready-to-use vault for researchers, students, and writers: folder-free organization controlled by tags, optional Maps of Content, rich templates for notes, journals, meetings, and references, automated metadata, habit tracking, and Excalidraw support. Download, open in Obsidian, and go.',
+    // Shipped as a downloadable template, not versioned releases.
+    released: 'template',
+    license: 'MIT',
+    tags: ['Obsidian', 'Markdown'],
+  },
+  {
     id: 'cosmic-ext-airlock',
     name: 'Airlock',
     url: `${ORG_URL}/cosmic-ext-airlock`,
@@ -46,7 +92,7 @@ const PROJECTS: Project[] = [
     tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
     description:
       'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
-    released: null,
+    released: 'v0.4.7 · Nov 2026',
     license: 'GPL-3.0',
     tags: ['Linux', 'COSMIC'],
   },
@@ -56,12 +102,15 @@ const PROJECTS: Project[] = [
     // Renamed from cosmic-ext-dropterm (2026-11); keep the new name, not the redirect.
     url: `${ORG_URL}/dropterm`,
     website: 'https://l1br3-io.github.io/dropterm/',
-    tagline: 'Quake-style drop-down terminal for the COSMIC desktop.',
+    tagline: 'The Yakuake/Guake drop-down terminal, rebuilt in Rust on GPUI for every desktop.',
     description:
-      'A true Wayland layer-shell overlay, toggled by a global shortcut and hidden from Alt-Tab and the dock. Your shell session stays alive while hidden. Tarballs for x86_64 and aarch64 with sha256 verification.',
-    released: 'v0.3.0 · Oct 2026',
+      'A global key summons the terminal from the top or bottom edge and hides it again; your shell session stays alive while hidden. A true Wayland layer-shell overlay on Linux, a real summonable window on macOS and Windows. Tabs and profiles, fish-style autocomplete, a command palette, and Lua plugins.',
+    released: 'v0.9.0 · Dec 2026',
     license: 'GPL-3.0',
-    tags: ['Linux', 'COSMIC'],
+    tags: ['Linux', 'macOS', 'Windows'],
+    // gpui-kit.com lists DropTerm in its showcase of GPUI-built apps
+    // (the general app list, not its maintainer-featured tier).
+    featuredIn: { name: 'Featured on GPUI Kit', url: 'https://gpui-kit.com/apps/' },
   },
   {
     id: 'flintshot',
@@ -200,6 +249,18 @@ export function ProjectsGrid() {
                     <span>Website</span>
                   </a>
                 }
+                {project.featuredIn &&
+                  <a
+                    href={project.featuredIn.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name} featured on ${project.featuredIn.name}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-cream-muted hover:text-accent transition-colors">
+
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{project.featuredIn.name}</span>
+                  </a>
+                }
               </div>
             </article>
           );
@@ -226,6 +287,30 @@ export function ProjectsGrid() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Lower-profile public repos: linked without a featured card. */}
+      <div className="mt-6">
+        <p className="text-sm font-sans text-muted">
+          Also on GitHub:{' '}
+          <a
+            href="https://github.com/kulapoo/smart-search-web-component"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-cream hover:text-accent transition-colors">
+            smart-search-web-component
+          </a>{' '}
+          — a framework-agnostic smart search input built on Web Components
+          (~11 kB gzipped),{' '}
+          <a
+            href="https://kulapoo.github.io/smart-search-web-component/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-cream hover:text-accent transition-colors">
+            live demo
+          </a>
+          .
+        </p>
       </div>
 
       <div className="mt-12">
