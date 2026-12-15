@@ -32,6 +32,46 @@ interface Project {
 // boilerplate's, so its card describes only what the repo itself claims.
 const PROJECTS: Project[] = [
   {
+    id: 'dropterm',
+    name: 'DropTerm',
+    // Renamed from cosmic-ext-dropterm (2026-11); keep the new name, not the redirect.
+    url: `${ORG_URL}/dropterm`,
+    website: 'https://l1br3-io.github.io/dropterm/',
+    tagline: 'The Yakuake/Guake drop-down terminal, rebuilt in Rust on GPUI for every desktop.',
+    description:
+      'A global key summons the terminal from the top or bottom edge and hides it again; your shell session stays alive while hidden. A true Wayland layer-shell overlay on Linux, a real summonable window on macOS and Windows. Tabs and profiles, fish-style autocomplete, a command palette, and Lua plugins.',
+    released: 'v0.9.0 · Dec 2026',
+    license: 'GPL-3.0',
+    tags: ['Linux', 'macOS', 'Windows'],
+    // gpui-kit.com lists DropTerm in its showcase of GPUI-built apps
+    // (the general app list, not its maintainer-featured tier).
+    featuredIn: { name: 'Featured on GPUI Kit', url: 'https://gpui-kit.com/apps/' },
+  },
+  {
+    id: 'cosmic-ext-airlock',
+    name: 'Airlock',
+    url: `${ORG_URL}/cosmic-ext-airlock`,
+    website: 'https://l1br3-io.github.io/cosmic-ext-airlock/',
+    tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
+    description:
+      'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
+    released: 'v0.4.7 · Nov 2026',
+    license: 'GPL-3.0',
+    tags: ['Linux', 'COSMIC'],
+  },
+  {
+    id: 'flintshot',
+    name: 'Flintshot',
+    url: `${ORG_URL}/flintshot`,
+    website: null,
+    tagline: 'Cross-platform screenshot capture and annotation, in pure Rust.',
+    description:
+      "Capture through the OS's own selection UI, then annotate in a real editor with full undo history. Tray daemon with global hotkeys.",
+    released: 'v0.1.1 · Oct 2026',
+    license: 'Apache-2.0',
+    tags: ['Wayland', 'X11', 'macOS', 'Windows'],
+  },
+  {
     id: 'pomotoro',
     name: 'Pomotoro',
     // Lives under the personal account, not the l1br3-io org.
@@ -83,46 +123,6 @@ const PROJECTS: Project[] = [
     released: 'template',
     license: 'MIT',
     tags: ['Obsidian', 'Markdown'],
-  },
-  {
-    id: 'cosmic-ext-airlock',
-    name: 'Airlock',
-    url: `${ORG_URL}/cosmic-ext-airlock`,
-    website: 'https://l1br3-io.github.io/cosmic-ext-airlock/',
-    tagline: 'Workspace-isolated Alt+Tab for the COSMIC desktop.',
-    description:
-      'Cycles only the windows on your current workspace, so nothing parked elsewhere leaks into your focus.',
-    released: 'v0.4.7 · Nov 2026',
-    license: 'GPL-3.0',
-    tags: ['Linux', 'COSMIC'],
-  },
-  {
-    id: 'dropterm',
-    name: 'DropTerm',
-    // Renamed from cosmic-ext-dropterm (2026-11); keep the new name, not the redirect.
-    url: `${ORG_URL}/dropterm`,
-    website: 'https://l1br3-io.github.io/dropterm/',
-    tagline: 'The Yakuake/Guake drop-down terminal, rebuilt in Rust on GPUI for every desktop.',
-    description:
-      'A global key summons the terminal from the top or bottom edge and hides it again; your shell session stays alive while hidden. A true Wayland layer-shell overlay on Linux, a real summonable window on macOS and Windows. Tabs and profiles, fish-style autocomplete, a command palette, and Lua plugins.',
-    released: 'v0.9.0 · Dec 2026',
-    license: 'GPL-3.0',
-    tags: ['Linux', 'macOS', 'Windows'],
-    // gpui-kit.com lists DropTerm in its showcase of GPUI-built apps
-    // (the general app list, not its maintainer-featured tier).
-    featuredIn: { name: 'Featured on GPUI Kit', url: 'https://gpui-kit.com/apps/' },
-  },
-  {
-    id: 'flintshot',
-    name: 'Flintshot',
-    url: `${ORG_URL}/flintshot`,
-    website: null,
-    tagline: 'Cross-platform screenshot capture and annotation, in pure Rust.',
-    description:
-      "Capture through the OS's own selection UI, then annotate in a real editor with full undo history. Tray daemon with global hotkeys.",
-    released: 'v0.1.1 · Oct 2026',
-    license: 'Apache-2.0',
-    tags: ['Wayland', 'X11', 'macOS', 'Windows'],
   },
   {
     id: 'taletrek',
