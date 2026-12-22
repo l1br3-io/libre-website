@@ -12,8 +12,8 @@ interface Project {
   website: string | null;
   tagline: string;
   description: string;
-  // '<version> · <Mon YYYY>' for released projects, null renders the
-  // in-development badge.
+  // '<version> · <Mon YYYY>' or 'template' for released projects; null
+  // renders no badge.
   released: string | null;
   license: string;
   // One vocabulary: where the project runs.
@@ -26,10 +26,6 @@ interface Project {
 // SPEC-real-content.md); release versions and dates re-verified via
 // `gh api` on 2026-12-15. Private repos are named in IN_THE_WORKS, never
 // linked.
-//
-// Unreleased cards (released: null) render the "in development" badge.
-// l1br3-site-blocker's README is still the upstream chrome-extension-
-// boilerplate's, so its card describes only what the repo itself claims.
 const PROJECTS: Project[] = [
   {
     id: 'dropterm',
@@ -85,19 +81,6 @@ const PROJECTS: Project[] = [
     tags: ['Windows', 'macOS', 'Linux'],
   },
   {
-    id: 'l1br3-site-blocker',
-    name: 'l1br3 Site Blocker',
-    // Personal account, like Pomotoro.
-    url: 'https://github.com/kulapoo/l1br3-site-blocker',
-    website: null,
-    tagline: 'Free and open-source site blocker for Chrome and Firefox.',
-    description:
-      'A browser extension that blocks distracting sites across Chrome and Firefox, built on the Vite React extension boilerplate. Early in development, no releases yet.',
-    released: null,
-    license: 'MIT',
-    tags: ['Chrome', 'Firefox'],
-  },
-  {
     id: 'l1br3-prompt',
     name: 'l1br3 Prompt',
     url: 'https://github.com/kulapoo/l1br3-prompt',
@@ -148,6 +131,45 @@ const PROJECTS: Project[] = [
     license: 'AGPL-3.0',
     tags: ['Docker', 'Web'],
   },
+  {
+    id: 'omatik',
+    name: 'Omatik',
+    url: `${ORG_URL}/omatik`,
+    website: null,
+    tagline: 'A light AI agent core that runs anywhere a shell exists.',
+    description:
+      'Plain-CLI and machine-mode first: a prompt goes in over a shell, the answer or a JSON event stream comes out, and every prompt, tool call and output is recorded. Works on codebases with built-in file and shell tools under an omatik.toml permission policy, against any OpenAI-compatible endpoint, cloud or local. One static binary, zero configuration, no telemetry.',
+    released: null,
+    license: 'Apache-2.0',
+    tags: ['CLI'],
+  },
+  {
+    id: 'memory-of-you',
+    name: 'Memory of You',
+    // The repo's README is a bare title; the tagline below is the repo's own
+    // GitHub About description, and the card claims nothing beyond that.
+    url: `${ORG_URL}/memory-of-you`,
+    website: null,
+    tagline: 'Your personal AI consciousness.',
+    description:
+      'Named and barely begun: the repository carries the code but no documentation, no releases, and no license yet. Early in development.',
+    released: null,
+    license: 'no license yet',
+    tags: [],
+  },
+  {
+    id: 'leadbuzz-ai',
+    name: 'LeadBuzz AI',
+    // README notes "leadbuzz" is a working name pending trademark checks.
+    url: `${ORG_URL}/leadbuzz-ai`,
+    website: null,
+    tagline: 'Mobile-first lead CRM for solo sellers in SEA and Europe.',
+    description:
+      'Captures leads from ads, web forms, and events into one inbox and buzzes the seller in seconds; replies go out from the seller\'s own WhatsApp via a pre-filled deep link. Ships the core service foundation: one Rust binary serving the JSON API, Postgres migrations, a background-jobs worker, an installable React PWA, and magic-link or Google sign-in.',
+    released: null,
+    license: 'no license yet',
+    tags: ['Web', 'PWA'],
+  },
 ];
 
 // Private repositories: named to show breadth, never linked.
@@ -184,7 +206,6 @@ export function ProjectsGrid() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {PROJECTS.map((project) => {
-          const isReleased = project.released !== null;
           return (
             <article
               key={project.id}
@@ -194,14 +215,11 @@ export function ProjectsGrid() {
                 <h3 className="text-xl font-mono font-bold text-cream group-hover:text-accent transition-colors">
                   {project.name}
                 </h3>
-                <span
-                  className={`text-xs font-mono px-2 py-1 rounded border whitespace-nowrap ${
-                    isReleased
-                      ? 'text-accent border-accent/30 bg-accent/5'
-                      : 'text-muted border-charcoal-lighter bg-charcoal'
-                  }`}>
-                  {project.released ?? 'in development'}
-                </span>
+                {project.released &&
+                  <span className="text-xs font-mono px-2 py-1 rounded border whitespace-nowrap text-accent border-accent/30 bg-accent/5">
+                    {project.released}
+                  </span>
+                }
               </div>
 
               <p className="text-pretty text-sm font-sans text-cream font-medium leading-snug mb-3">
